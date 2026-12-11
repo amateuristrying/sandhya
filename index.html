@@ -34,7 +34,9 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Sandhya",
-    "operatingSystem": "iOS, Android",
+    "operatingSystem": "Android 8.0+",
+    "softwareVersion": "1.0.0",
+    "downloadUrl": "downloads/sandhya-1.0.0.apk",
     "applicationCategory": "LifestyleApplication, HealthApplication",
     "offers": {
       "@type": "Offer",
@@ -75,7 +77,7 @@
           <span id="audio-status-text">Audio Sanctuary</span>
         </button>
 
-        <a href="#journey" class="cta-button" id="header-cta">Join Journey</a>
+        <a href="#download" class="cta-button" id="header-cta">Download App</a>
       </div>
     </div>
   </header>
@@ -121,7 +123,7 @@
         </p>
 
         <div class="hero-actions reveal" style="transition-delay: 0.6s;">
-          <a href="#journey" class="cta-button" id="hero-cta-primary">Join the Journey</a>
+          <a href="#download" class="cta-button" id="hero-cta-primary">Download for Android</a>
           <a href="#philosophy" class="cta-button outline" id="hero-cta-secondary">Explore Sandhya</a>
         </div>
       </div>
@@ -534,6 +536,44 @@
     </div>
   </section>
 
+  <!-- Android Download Section -->
+  <section class="download" id="download">
+    <div class="container download-content">
+      <span class="philosophy-title-small">The Android App</span>
+      <h2 class="section-title reveal-words">Sandhya, on your phone.</h2>
+      <p class="section-subtitle download-subtitle reveal-words">
+        Panchang, festivals, devotional alarms and fasting, calculated on your phone for your city. No account, no tracking.
+      </p>
+
+      <ul class="download-languages reveal" aria-label="Languages in the app">
+        <li>English</li><li lang="hi">हिन्दी</li><li lang="mr">मराठी</li><li lang="gu">ગુજરાતી</li>
+        <li lang="bn">বাংলা</li><li lang="ta">தமிழ்</li><li lang="te">తెలుగు</li><li lang="kn">ಕನ್ನಡ</li>
+      </ul>
+
+      <div class="download-action reveal">
+        <a href="downloads/sandhya-1.0.0.apk" download="Sandhya-1.0.0.apk" type="application/vnd.android.package-archive"
+          class="cta-button download-button" id="download-android">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.86 3.22A11.4 11.4 0 0 0 12 8.1c-1.74 0-3.37.37-4.88 1.02L5.26 5.9a.4.4 0 0 0-.7.4L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+          </svg>
+          <span>Download for Android</span>
+        </a>
+        <p class="download-meta" id="download-meta">Version 1.0.0 · 4 MB · Android 8.0 or newer</p>
+      </div>
+
+      <ol class="download-steps reveal">
+        <li><span>1</span>Tap <strong>Download for Android</strong> on your phone, then open the file.</li>
+        <li><span>2</span>If Android asks, allow your browser to <strong>install unknown apps</strong>.</li>
+        <li><span>3</span>Open Sandhya and choose your language.</li>
+      </ol>
+
+      <details class="download-verify">
+        <summary>Verify the download</summary>
+        <p>SHA-256 of Sandhya-1.0.0.apk:<br><code>1abbb1ea5579c891b6063b28e8ade8d1d039462dfe1e7453e5e6fc698a219c17</code></p>
+      </details>
+    </div>
+  </section>
+
   <!-- Closing CTA Section -->
   <section class="closing-cta" id="journey">
     <div class="container closing-cta-content">
@@ -551,7 +591,7 @@
             aria-label="Email address for early access" required>
           <button type="submit" class="signup-submit">Submit</button>
         </div>
-        <p class="signup-hint">Available on iOS and Android late Summer 2026. Private invite only.</p>
+        <p class="signup-hint">Android is available now — <a href="#download">download it above</a>. iPhone is on its way; leave your email to hear first.</p>
       </form>
     </div>
   </section>
@@ -560,7 +600,7 @@
   <footer id="main-footer">
     <div class="footer-content">
       <nav class="footer-nav" aria-label="Footer Navigation">
-        <a href="#journey" class="footer-link" id="footer-link-downloads">Downloads</a>
+        <a href="#download" class="footer-link" id="footer-link-downloads">Downloads</a>
         <a href="#philosophy" class="footer-link" id="footer-link-philosophy">Philosophy</a>
 
         <!-- Social Media Navigation Icons -->

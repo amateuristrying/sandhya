@@ -1951,3 +1951,156 @@ footer {
   transform: translateY(0) translateZ(0);
   filter: blur(0);
 }
+/* --- Android Download --- */
+.download {
+  padding: 6rem 2rem;
+  background: var(--bg-secondary);
+  text-align: center;
+  position: relative;
+}
+
+.download-content {
+  max-width: 720px;
+}
+
+.download-subtitle {
+  margin: 0 auto 2rem;
+}
+
+.download-languages {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.download-languages li {
+  font-size: 0.95rem;
+  color: var(--color-charcoal-light);
+  border: 1px solid var(--color-bronze-light);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+}
+
+.download-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  padding: 1rem 2rem;
+}
+
+.download-meta {
+  font-size: 0.8rem;
+  color: var(--color-bronze);
+  font-weight: 300;
+}
+
+.download-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.download-steps li {
+  font-size: 0.9rem;
+  color: var(--color-charcoal-light);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.download-steps li strong {
+  font-weight: 500;
+}
+
+.download-steps li span {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--color-saffron);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.download-verify {
+  font-size: 0.75rem;
+  color: var(--color-bronze);
+}
+
+.download-verify summary {
+  cursor: pointer;
+}
+
+.download-verify code {
+  word-break: break-all;
+  font-size: 0.7rem;
+}
+
+.signup-hint a {
+  color: var(--color-saffron);
+}
+
+@media (max-width: 768px) {
+  .download {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .download .section-title {
+    font-size: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .download-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .download-languages {
+    gap: 0.35rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .download-languages li {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.7rem;
+  }
+
+  .download-action {
+    margin-bottom: 1.5rem;
+  }
+
+  .download-button {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .download-steps {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .download-steps li {
+    font-size: 0.85rem;
+  }
+
+  .download-steps li span {
+    display: inline;
+    font-size: 1.25rem;
+    margin: 0 0.5rem 0 0;
+  }
+}

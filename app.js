@@ -752,3 +752,11 @@ function initScrollLock() {
 }
 
 
+
+/** iPhone and iPad visitors can't install the APK; say so beside the button. */
+(function markAndroidOnly() {
+  const meta = document.getElementById('download-meta');
+  if (meta && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    meta.textContent = 'For Android phones. The iPhone version is on its way.';
+  }
+})();
