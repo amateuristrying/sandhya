@@ -570,6 +570,12 @@ function initScrollLock() {
   let currentSectionIndex = 0;
   let isAnimating = false;
 
+  // Section-by-section snapping only on large screens with a mouse or trackpad. On phones, tablets and other touch
+  // screens several sections are taller than the screen, and snapping would hide their tops and bottoms, so those
+  // devices keep normal scrolling. Re-checked on every event so rotating a tablet or resizing a window just works.
+  const lockQuery = window.matchMedia('(min-width: 993px) and (hover: hover) and (pointer: fine)');
+  const lockEnabled = () => lockQuery.matches;
+
   // Find initial active section based on current scroll position
   function updateIndexFromScroll() {
     const currentScroll = window.pageYOffset;
@@ -646,6 +652,7 @@ function initScrollLock() {
 
   // 1. Mouse Wheel Handler (block scroll hijacking delta threshold)
   window.addEventListener('wheel', (e) => {
+    if (!lockEnabled()) return;
     e.preventDefault();
 
     if (isAnimating) return;
@@ -670,13 +677,14 @@ function initScrollLock() {
   }, { passive: true });
 
   window.addEventListener('touchmove', (e) => {
+    if (!lockEnabled()) return;
     if (e.cancelable) {
       e.preventDefault();
     }
   }, { passive: false });
 
   window.addEventListener('touchend', (e) => {
-    if (isAnimating) return;
+    if (!lockEnabled() || isAnimating) return;
 
     const touchEndY = e.changedTouches[0].clientY;
     const diffY = touchStartY - touchEndY;
@@ -703,7 +711,7 @@ function initScrollLock() {
     }
 
     const keys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', ' '];
-    if (keys.includes(e.key)) {
+    if (lockEnabled() && keys.includes(e.key)) {
       e.preventDefault();
       if (isAnimating) return;
 
@@ -726,6 +734,12 @@ function initScrollLock() {
       if (targetId === '#') return;
 
       const targetElement = document.querySelector(targetId);
+      if (targetElement && !lockEnabled()) {
+        // Normal scrolling: glide to the section itself.
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       if (targetElement) {
         e.preventDefault();
 
@@ -752,3 +766,11 @@ function initScrollLock() {
 }
 
 
+
+/** iPhone and iPad visitors can't install the APK; say so beside the button. */
+(function markAndroidOnly() {
+  const meta = document.getElementById('download-meta');
+  if (meta && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    meta.textContent = 'For Android phones. The iPhone version is on its way.';
+  }
+})();

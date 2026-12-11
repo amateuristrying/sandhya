@@ -162,14 +162,16 @@ header {
 .logo-link img {
   height: 100px;
   width: auto;
-  transform: translate(-100px, -4px);
+  /* Up to 100px into the free space left of the 1200px content; less on narrower screens so it never clips. */
+  transform: translate(calc(-1 * clamp(0px, (100vw - 1200px) / 2 - 24px, 100px)), -4px);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 2rem;
-  transform: translateX(141px);
+  /* Up to 141px into the free space right of the content; shrinks so the Download button stays on screen. */
+  transform: translateX(clamp(0px, (100vw - 1200px) / 2 - 24px, 141px));
 }
 
 /* Soundscape Toggle Button */
@@ -1440,7 +1442,8 @@ header {
 
 .previews-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  /* min() lets a card shrink below 320px on very small phones instead of overflowing. */
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 3rem;
   margin-top: 4rem;
 }
@@ -1950,4 +1953,241 @@ footer {
   opacity: 1;
   transform: translateY(0) translateZ(0);
   filter: blur(0);
+}
+/* --- Android Download --- */
+.download {
+  padding: 6rem 2rem;
+  background: var(--bg-secondary);
+  text-align: center;
+  position: relative;
+}
+
+.download-content {
+  max-width: 720px;
+}
+
+.download-subtitle {
+  margin: 0 auto 2rem;
+}
+
+.download-languages {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.download-languages li {
+  font-size: 0.95rem;
+  color: var(--color-charcoal-light);
+  border: 1px solid var(--color-bronze-light);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+}
+
+.download-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  padding: 1rem 2rem;
+}
+
+.download-meta {
+  font-size: 0.8rem;
+  color: var(--color-bronze);
+  font-weight: 300;
+}
+
+.download-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.download-steps li {
+  font-size: 0.9rem;
+  color: var(--color-charcoal-light);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.download-steps li strong {
+  font-weight: 500;
+}
+
+.download-steps li span {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--color-saffron);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.download-verify {
+  font-size: 0.75rem;
+  color: var(--color-bronze);
+}
+
+.download-verify summary {
+  cursor: pointer;
+}
+
+.download-verify code {
+  word-break: break-all;
+  font-size: 0.7rem;
+}
+
+.signup-hint a {
+  color: var(--color-saffron);
+}
+
+@media (max-width: 768px) {
+  .download {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .download .section-title {
+    font-size: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .download-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .download-languages {
+    gap: 0.35rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .download-languages li {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.7rem;
+  }
+
+  .download-action {
+    margin-bottom: 1.5rem;
+  }
+
+  .download-button {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .download-steps {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .download-steps li {
+    font-size: 0.85rem;
+  }
+
+  .download-steps li span {
+    display: inline;
+    font-size: 1.25rem;
+    margin: 0 0.5rem 0 0;
+  }
+}
+
+/* --- Fit phones and tablets --- */
+@media (max-width: 1100px) {
+  /* The desktop header nudges (logo 100px left, actions 141px right) push both off narrower screens. */
+  .logo-link img,
+  .nav-actions {
+    transform: none;
+  }
+}
+
+@media (max-width: 992px) {
+  /* Desktop-tuned offset (inline style) would hide the heading behind the phone mockup. */
+  #experience-header {
+    transform: none !important;
+    margin-bottom: 0.5rem;
+  }
+
+  #experience-header .section-title {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 1rem 0 0.75rem;
+  }
+
+  .header-container {
+    padding: 0 1rem;
+  }
+
+  .logo-link img {
+    height: 68px;
+    margin: -8px 0 -8px -10px;
+  }
+
+  .nav-actions {
+    gap: 0.5rem;
+  }
+
+  /* Keep the sound-wave icon; the button keeps its aria-label for screen readers. */
+  .soundscape-toggle {
+    padding: 0.55rem 0.75rem;
+  }
+
+  #audio-status-text {
+    display: none;
+  }
+
+  #header-cta {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: 100svh;
+  }
+
+  .closing-title {
+    line-height: 1.1;
+  }
+
+  .preview-card {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .previews-grid {
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  /* The 300px phone mockup plus side padding is wider than a 320px screen. (The wrapper's scale() is overridden by
+     .reveal.active, so shrink the mockup itself.) */
+  .phone-mockup {
+    zoom: 0.85;
+  }
+
+  .experience .container {
+    padding: 0 1rem;
+  }
 }
