@@ -162,14 +162,16 @@ header {
 .logo-link img {
   height: 100px;
   width: auto;
-  transform: translate(-100px, -4px);
+  /* Up to 100px into the free space left of the 1200px content; less on narrower screens so it never clips. */
+  transform: translate(calc(-1 * clamp(0px, (100vw - 1200px) / 2 - 24px, 100px)), -4px);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 2rem;
-  transform: translateX(141px);
+  /* Up to 141px into the free space right of the content; shrinks so the Download button stays on screen. */
+  transform: translateX(clamp(0px, (100vw - 1200px) / 2 - 24px, 141px));
 }
 
 /* Soundscape Toggle Button */
@@ -1440,7 +1442,8 @@ header {
 
 .previews-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  /* min() lets a card shrink below 320px on very small phones instead of overflowing. */
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 3rem;
   margin-top: 4rem;
 }
@@ -2102,5 +2105,89 @@ footer {
     display: inline;
     font-size: 1.25rem;
     margin: 0 0.5rem 0 0;
+  }
+}
+
+/* --- Fit phones and tablets --- */
+@media (max-width: 1100px) {
+  /* The desktop header nudges (logo 100px left, actions 141px right) push both off narrower screens. */
+  .logo-link img,
+  .nav-actions {
+    transform: none;
+  }
+}
+
+@media (max-width: 992px) {
+  /* Desktop-tuned offset (inline style) would hide the heading behind the phone mockup. */
+  #experience-header {
+    transform: none !important;
+    margin-bottom: 0.5rem;
+  }
+
+  #experience-header .section-title {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 1rem 0 0.75rem;
+  }
+
+  .header-container {
+    padding: 0 1rem;
+  }
+
+  .logo-link img {
+    height: 68px;
+    margin: -8px 0 -8px -10px;
+  }
+
+  .nav-actions {
+    gap: 0.5rem;
+  }
+
+  /* Keep the sound-wave icon; the button keeps its aria-label for screen readers. */
+  .soundscape-toggle {
+    padding: 0.55rem 0.75rem;
+  }
+
+  #audio-status-text {
+    display: none;
+  }
+
+  #header-cta {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: 100svh;
+  }
+
+  .closing-title {
+    line-height: 1.1;
+  }
+
+  .preview-card {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .previews-grid {
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  /* The 300px phone mockup plus side padding is wider than a 320px screen. (The wrapper's scale() is overridden by
+     .reveal.active, so shrink the mockup itself.) */
+  .phone-mockup {
+    zoom: 0.85;
+  }
+
+  .experience .container {
+    padding: 0 1rem;
   }
 }
