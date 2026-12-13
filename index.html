@@ -181,245 +181,57 @@
             <div class="experience-list-wrapper">
               <div class="experience-list" id="experience-list" style="transform: translate(10px, 0px) scale(0.85); transform-origin: left center;">
 
-                <button class="experience-item active" data-screen="panchang" id="exp-panchang" aria-expanded="true">
+                <button class="experience-item active" data-screen="calendar" id="exp-calendar" aria-expanded="true">
                   <span class="exp-num" aria-hidden="true">01</span>
                   <div class="exp-details">
-                    <h3>Panchang Calendar</h3>
-                    <p>Understand auspicious times, tithis, Nakshatras, and solar transitions. A beautifully designed
-                      calendar showing active phases like Ekadashi or Dwadashi at a glance.</p>
+                    <h3>Panchang calendar</h3>
+                    <p>Every date carries its tithi, numbered through Shukla and Krishna paksha, with festivals and vrats marked by a dot. Tap a day for the tithi at sunrise, when it ends, the moon’s phase and the festival it holds.</p>
                   </div>
                 </button>
 
-                <button class="experience-item" data-screen="sadhana" id="exp-sadhana" aria-expanded="false">
+                <button class="experience-item" data-screen="menu" id="exp-menu" aria-expanded="false">
                   <span class="exp-num" aria-hidden="true">02</span>
                   <div class="exp-details">
-                    <h3>Meditate with Sandhya</h3>
-                    <p>Anchor yourself with a minimalist meditation timer, a slow-breathing Om visualizer, and custom
-                      soundscapes for calm reflection.</p>
+                    <h3>Your daily sanctuary</h3>
+                    <p>Sandhya greets you by name with today’s tithi and month, and keeps everything one tap away: devotional alarms, astro planning, the fasting tracker, Sandhya AI and your settings.</p>
                   </div>
                 </button>
 
-                <button class="experience-item" data-screen="dhyana" id="exp-dhyana" aria-expanded="false">
+                <button class="experience-item" data-screen="astro" id="exp-astro" aria-expanded="false">
                   <span class="exp-num" aria-hidden="true">03</span>
                   <div class="exp-details">
-                    <h3>Rituals</h3>
-                    <p>Establish beautiful daily habits. Custom reminders tailored to natural and planetary transits,
-                      built to fit your lifestyle.</p>
+                    <h3>Astro planning</h3>
+                    <p>Choose your rashi, or find it from your birth details, and Sandhya suggests a colour, a small seva and a gentle caution for each day.</p>
                   </div>
                 </button>
 
-                <button class="experience-item" data-screen="bhakti" id="exp-bhakti" aria-expanded="false">
+                <button class="experience-item" data-screen="fasting" id="exp-fasting" aria-expanded="false">
                   <span class="exp-num" aria-hidden="true">04</span>
                   <div class="exp-details">
-                    <h3>Bhakti</h3>
-                    <p>Gentle morning calls, custom chants, devotional reminders, and tranquil waking alarms.</p>
-                  </div>
-                </button>
-
-                <button class="experience-item" data-screen="reflection" id="exp-reflection" aria-expanded="false">
-                  <span class="exp-num" aria-hidden="true">05</span>
-                  <div class="exp-details">
-                    <h3>Reflection</h3>
-                    <p>Track your self-awareness journey without turning growth into a competitive productivity contest.
-                    </p>
+                    <h3>Fasting tracker</h3>
+                    <p>Set an intention, from phalahar to nirjala, and begin your fast. See the next Ekadashi with its parana time, plan upcoming vrats and keep count of your year.</p>
                   </div>
                 </button>
 
               </div>
             </div>
 
-            <!-- Premium simulated iOS mockup -->
+            <!-- Real app screenshots in a quiet frame -->
             <div class="experience-mockup-wrapper reveal">
-
-
-              <div class="phone-mockup" aria-label="iPhone application preview mockup">
+              <div class="phone-mockup" aria-label="Sandhya app screens">
                 <div class="phone-screen">
-
-                  <!-- Status bar elements -->
-                  <div class="phone-header">
-                    <div class="notch"></div>
-                    <span class="time" id="mockup-time">04:24</span>
-                    <div class="icons">
-                      <div class="icon-battery" aria-label="100% Battery life"></div>
-                    </div>
+                  <div class="app-content active" id="screen-calendar">
+                    <img class="app-shot" src="screens/calendar.webp" width="600" height="1275" loading="eager" decoding="async" alt="Sandhya’s Panchang calendar for December 2026, with Monday the 14th selected: Shukla Panchami until 7:16 PM, a 20% moon, and Vivah Panchami.">
                   </div>
-
-                  <!-- Screen 1: Panchang Calendar -->
-                  <div class="app-content active" id="screen-panchang">
-                    <div class="mockup-screen-inner">
-                      <div class="app-navbar">
-                        <img src="logonew.png" alt="Sandhya Icon" class="app-logo">
-                        <div class="app-menu-btn"><span></span><span></span><span></span></div>
-                      </div>
-
-                      <span class="panchang-date">June 2026</span>
-                      <h4 class="panchang-title">Panchang Calendar</h4>
-
-                      <div class="panchang-calendar-grid">
-                        <span class="cal-day-lbl">S</span><span class="cal-day-lbl">M</span><span
-                          class="cal-day-lbl">T</span><span class="cal-day-lbl">W</span><span
-                          class="cal-day-lbl">T</span><span class="cal-day-lbl">F</span><span
-                          class="cal-day-lbl">S</span>
-                        <span class="cal-day empty"></span><span class="cal-day empty"></span>
-                        <span class="cal-day">1</span><span class="cal-day">2</span><span class="cal-day">3</span><span
-                          class="cal-day">4</span><span class="cal-day">5</span>
-                        <span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span><span
-                          class="cal-day">9</span><span class="cal-day">10</span>
-                        <span class="cal-day ekadashi-day" title="Ekadashi">11 <span
-                            class="cal-tithi-badge">Ekadashi</span></span>
-                        <span class="cal-day">12</span><span class="cal-day">13</span><span
-                          class="cal-day">14</span><span class="cal-day">15</span><span class="cal-day">16</span><span
-                          class="cal-day">17</span><span class="cal-day">18</span>
-                        <span class="cal-day">19</span><span class="cal-day">20</span><span
-                          class="cal-day">21</span><span class="cal-day">22</span><span class="cal-day">23</span><span
-                          class="cal-day">24</span>
-                        <span class="cal-day dwadashi-day" title="Dwadashi">25 <span
-                            class="cal-tithi-badge">Dwadashi</span></span>
-                        <span class="cal-day">26</span><span class="cal-day">27</span><span
-                          class="cal-day">28</span><span class="cal-day">29</span><span class="cal-day">30</span>
-                      </div>
-                    </div>
-
+                  <div class="app-content" id="screen-menu">
+                    <img class="app-shot" src="screens/menu.webp" width="600" height="1275" loading="lazy" decoding="async" alt="Sandhya’s menu greeting the user by name, with Alarms, Astro planning, Fasting tracker, Talk with Sandhya AI and Settings.">
                   </div>
-
-                  <!-- Screen 2: Meditate with Sandhya -->
-                  <div class="app-content" id="screen-sadhana">
-                    <div class="mockup-screen-inner">
-                      <div class="app-navbar">
-                        <img src="logonew.png" alt="Sandhya Icon" class="app-logo">
-                        <div class="app-menu-btn"><span></span><span></span><span></span></div>
-                      </div>
-
-                      <h4 class="timer-title">Meditate</h4>
-                      <span class="timer-subtitle">Inner Space Connection</span>
-
-                      <div class="minimal-timer-container">
-                        <div class="timer-ring">
-                          <svg class="timer-ring-svg" viewBox="0 0 100 100">
-                            <circle cx="50" cy="50" r="45" class="timer-ring-bg" />
-                            <circle cx="50" cy="50" r="45" class="timer-ring-progress" id="timer-progress" />
-                          </svg>
-                          <div class="timer-center">
-                            <span class="timer-om">ॐ</span>
-                            <span class="timer-countdown">24:00</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="music-pill">
-                        <button class="music-ctrl-btn" aria-label="Skip backward">
-                          <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">
-                            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
-                          </svg>
-                        </button>
-                        <button class="music-ctrl-btn play-pause-btn" aria-label="Play or Pause">
-                          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" class="play-icon">
-                            <path d="M8 5v14l11-7z" />
-                          </svg>
-                        </button>
-                        <button class="music-ctrl-btn" aria-label="Skip forward">
-                          <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">
-                            <path d="M6 18l8.5-6L6 6zm9-12h2v12h-2z" />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-
+                  <div class="app-content" id="screen-astro">
+                    <img class="app-shot" src="screens/astro.webp" width="600" height="1275" loading="lazy" decoding="async" alt="Sandhya’s Astro planning screen with the twelve rashis, from Mesha to Meena, in Sanskrit, Hindi and English.">
                   </div>
-
-                  <!-- Screen 3: Rituals -->
-                  <div class="app-content" id="screen-dhyana">
-                    <div class="mockup-screen-inner">
-                      <div class="app-navbar">
-                        <img src="logonew.png" alt="Sandhya Icon" class="app-logo">
-                        <div class="app-menu-btn"><span></span><span></span><span></span></div>
-                      </div>
-
-                      <h4 class="rituals-title">Custom Rituals</h4>
-                      <span class="rituals-subtitle">Rhythms aligned with transits</span>
-
-                      <div class="rituals-list">
-                        <div class="ritual-card active">
-                          <div class="ritual-info">
-                            <h5>Brahma Muhurta Silence</h5>
-                            <p>Every Dawn • 4:20 AM</p>
-                          </div>
-                          <div class="ritual-toggle active"></div>
-                        </div>
-                        <div class="ritual-card">
-                          <div class="ritual-info">
-                            <h5>Solar Noon Alignment</h5>
-                            <p>Zenith Transit • 12:14 PM</p>
-                          </div>
-                          <div class="ritual-toggle"></div>
-                        </div>
-                        <div class="ritual-card active">
-                          <div class="ritual-info">
-                            <h5>Twilight Sandhya Contemplation</h5>
-                            <p>Dusk Transit • 6:58 PM</p>
-                          </div>
-                          <div class="ritual-toggle active"></div>
-                        </div>
-                      </div>
-                    </div>
-
+                  <div class="app-content" id="screen-fasting">
+                    <img class="app-shot" src="screens/fasting.webp" width="600" height="1275" loading="lazy" decoding="async" alt="Sandhya’s Fasting tracker with fast types, the next Ekadashi and its parana window, and upcoming vrats to plan.">
                   </div>
-
-                  <!-- Screen 4: Bhakti -->
-                  <div class="app-content" id="screen-bhakti">
-                    <div class="app-navbar">
-                      <img src="logonew.png" alt="Sandhya Icon" class="app-logo">
-                      <div class="app-menu-btn"><span></span><span></span><span></span></div>
-                    </div>
-
-                    <div class="bhakti-header">
-                      <h4 class="bhakti-title">Bhakti Alarms</h4>
-                      <span class="sadhana-subtitle">Sacred awakening sounds</span>
-                    </div>
-
-                    <div class="bhakti-wave-container">
-                      <span class="bhakti-wave-bar"></span>
-                      <span class="bhakti-wave-bar"></span>
-                      <span class="bhakti-wave-bar"></span>
-                      <span class="bhakti-wave-bar"></span>
-                      <span class="bhakti-wave-bar"></span>
-                      <span class="bhakti-wave-bar"></span>
-                      <span class="bhakti-wave-bar"></span>
-                    </div>
-
-                    <div class="bhakti-alarm-card">
-                      <div>
-                        <span class="alarm-time">04:20 AM</span>
-                        <p class="alarm-label">Brahma Muhurta</p>
-                      </div>
-                      <div class="alarm-toggle" aria-label="Alarm switch active">
-                        <span class="alarm-toggle-circle"></span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Screen 5: Reflection -->
-                  <div class="app-content" id="screen-reflection">
-                    <div class="app-navbar">
-                      <img src="logonew.png" alt="Sandhya Icon" class="app-logo">
-                      <div class="app-menu-btn"><span></span><span></span><span></span></div>
-                    </div>
-
-                    <h4 class="reflection-title">Daily Reflection</h4>
-                    <span class="reflection-date">June 1st, 2026</span>
-
-                    <div class="reflection-box">
-                      <p class="reflection-quote-daily">
-                        "Stillness is not the absence of sound, but the presence of self."
-                      </p>
-                      <p class="reflection-input-sim" id="typewriter-text">
-                        Today I felt a profound sense of clarity during Brahma Muhurta. The morning air was cool, and
-                        the stillness...<span class="reflection-cursor"></span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="phone-home-indicator" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -429,27 +241,20 @@
           <!-- Mobile Active Text Block Container -->
           <div class="experience-mobile-active-text" aria-live="polite">
             <div class="mobile-text-item active" data-index="0">
-              <h3>Panchang Calendar</h3>
-              <p>Understand auspicious times, tithis, Nakshatras, and solar transitions. A beautifully designed calendar
-                showing active phases like Ekadashi or Dwadashi at a glance.</p>
+              <h3>Panchang calendar</h3>
+              <p>Every date carries its tithi, numbered through Shukla and Krishna paksha, with festivals and vrats marked by a dot. Tap a day for the tithi at sunrise, when it ends, the moon’s phase and the festival it holds.</p>
             </div>
             <div class="mobile-text-item" data-index="1">
-              <h3>Meditate with Sandhya</h3>
-              <p>Anchor yourself with a minimalist meditation timer, a slow-breathing Om visualizer, and custom
-                soundscapes for calm reflection.</p>
+              <h3>Your daily sanctuary</h3>
+              <p>Sandhya greets you by name with today’s tithi and month, and keeps everything one tap away: devotional alarms, astro planning, the fasting tracker, Sandhya AI and your settings.</p>
             </div>
             <div class="mobile-text-item" data-index="2">
-              <h3>Rituals</h3>
-              <p>Establish beautiful daily habits. Custom reminders tailored to natural and planetary transits, built to
-                fit your lifestyle.</p>
+              <h3>Astro planning</h3>
+              <p>Choose your rashi, or find it from your birth details, and Sandhya suggests a colour, a small seva and a gentle caution for each day.</p>
             </div>
             <div class="mobile-text-item" data-index="3">
-              <h3>Bhakti</h3>
-              <p>Gentle morning calls, custom chants, devotional reminders, and tranquil waking alarms.</p>
-            </div>
-            <div class="mobile-text-item" data-index="4">
-              <h3>Reflection</h3>
-              <p>Track your self-awareness journey without turning growth into a competitive productivity contest.</p>
+              <h3>Fasting tracker</h3>
+              <p>Set an intention, from phalahar to nirjala, and begin your fast. See the next Ekadashi with its parana time, plan upcoming vrats and keep count of your year.</p>
             </div>
           </div>
 
@@ -472,67 +277,6 @@
         Sandhya exists to help you build a life guided by presence rather than distraction. We bring ancient disciplines
         into contemporary spaces with beauty, grace, and reverent silence.
       </p>
-    </div>
-  </section>
-
-  <!-- App Previews Grid -->
-  <section class="app-previews" id="previews">
-    <div class="container">
-      <div style="text-align: center; margin-bottom: 2rem;">
-        <span class="philosophy-title-small">Sanctuary Interfaces</span>
-        <h2 class="section-title">Designed with Devotion</h2>
-        <p class="section-subtitle" style="margin: 0 auto 3rem;">
-          Take a closer look at the intentional visual systems inside the Sandhya application.
-        </p>
-      </div>
-
-      <div class="previews-grid">
-
-        <!-- Card 1: Home Dashboard -->
-        <div class="preview-card reveal">
-          <div class="preview-card-info">
-            <span class="preview-card-tag">Living Altar</span>
-            <h3 class="preview-card-title">Home Sanctuary</h3>
-            <p class="preview-card-desc">An elegant home dashboard that changes with the solar cycle, reflecting the
-              exact spiritual energy of the present hour.</p>
-          </div>
-          <div class="preview-mock-ui ui-home-dashboard" aria-hidden="true">
-            <div class="ui-home-header">
-              <div class="ui-greeting">
-                Good Morning <span>05:30 AM</span>
-              </div>
-              <img src="logonew.png" alt="mini logo" style="height: 18px;">
-            </div>
-            <div class="ui-home-card">
-              <h5>Dawn Transition</h5>
-              <p>Brahma Muhurta concludes in 12 minutes.</p>
-            </div>
-            <div class="ui-home-card" style="border-left-color: var(--color-saffron);">
-              <h5>Active Vrat</h5>
-              <p>Today is highly auspicious for quiet reflection.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: Bhakti Alarms -->
-        <div class="preview-card reveal" style="transition-delay: 0.2s;">
-          <div class="preview-card-info">
-            <span class="preview-card-tag">Sound Awakening</span>
-            <h3 class="preview-card-title">Sacred Alarms</h3>
-            <p class="preview-card-desc">Awaken to specialized micro-tuned Indian bamboo flutes (Bansuri), Vedic chants,
-              and Tibetan singing bowls tuned to the natural frequency of dawn.</p>
-          </div>
-          <div class="preview-mock-ui ui-bhakti-alarm" aria-hidden="true">
-            <div class="ui-alarm-circle">
-              <span class="ui-alarm-time">04:20</span>
-              <span class="ui-alarm-label">Bansuri</span>
-            </div>
-            <span style="font-size: 0.75rem; color: var(--color-bronze); font-style: italic;">Calm waking
-              sequence</span>
-          </div>
-        </div>
-
-      </div>
     </div>
   </section>
 

@@ -1364,6 +1364,56 @@ header {
   }
 }
 
+/* Real app screenshots: a quiet frame instead of a simulated phone.
+   These rules follow the original mockup rules on purpose and override them. */
+.phone-mockup {
+  width: 290px;
+  height: auto;
+  padding: 7px;
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(132, 121, 107, 0.22);
+  border-radius: 40px;
+  box-shadow: 0 30px 70px -28px rgba(42, 40, 37, 0.28);
+  cursor: pointer;
+}
+
+.phone-screen {
+  height: auto;
+  aspect-ratio: 600 / 1275;
+  border: 0;
+  border-radius: 33px;
+  background-color: #F2ECE2;
+}
+
+.app-content {
+  top: 0;
+  height: 100%;
+  padding: 0;
+  transform: scale(1.015);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-content.active {
+  transform: none;
+}
+
+.app-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Side-by-side layout: the heading is nudged down into the grid, so give the frame room beneath it. */
+@media (min-width: 993px) {
+  .phone-mockup {
+    width: 270px;
+    margin-top: 96px;
+  }
+}
+
 /* Home Screen (default preview state) */
 .phone-home-indicator {
   position: absolute;
@@ -2189,5 +2239,19 @@ footer {
 
   .experience .container {
     padding: 0 1rem;
+  }
+}
+
+/* The real-screen captions are a little longer than the old ones: give them room under the frame on phones. */
+@media (max-width: 768px) {
+  .experience-mobile-active-text {
+    height: 11.5rem;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .experience-mobile-active-text {
+    height: 13rem;
   }
 }
