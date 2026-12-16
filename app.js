@@ -1,5 +1,5 @@
 /**
- * Sandhyam Interactive Engine
+ * Sandhya Interactive Engine
  * Handles canvas ambient particles, interactive mockup,
  * typewriter effects, and the Web Audio API soundscape synthesizer.
  */
