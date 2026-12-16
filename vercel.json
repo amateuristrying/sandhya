@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/downloads/sandhya-1.0.0.apk", "destination": "/downloads/sandhya-1.0.1.apk", "permanent": false }
+  ]
+}
