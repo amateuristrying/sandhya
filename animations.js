@@ -1,5 +1,5 @@
 /**
- * Sandhyam text & block animations (GSAP 3 + ScrollTrigger + SplitText).
+ * Sandhya text & block animations (GSAP 3 + ScrollTrigger + SplitText).
  *
  * Every animated element carries data-anim="<effect>". Each effect is different so the page never repeats itself:
  * characters rising through a mask, words un-blurring, lines wiping up, letters scattering into place, a clip-path
