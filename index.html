@@ -5,21 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Sandhya is a modern spiritual companion designed for people who want depth without dogma. Reconnect with stillness, ritual, self-awareness, and sacred daily rhythms.">
-  <title>Sandhya — A Modern Path to Sacred Living</title>
+    content="Sandhyam is a modern spiritual companion designed for people who want depth without dogma. Reconnect with stillness, ritual, self-awareness, and sacred daily rhythms.">
+  <title>Sandhyam — A Modern Path to Sacred Living</title>
 
   <!-- Favicon & App Icons -->
   <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="Sandhya" />
+  <meta name="apple-mobile-web-app-title" content="Sandhyam" />
   <link rel="manifest" href="site.webmanifest" />
 
   <!-- SEO & OpenGraph Meta Tags -->
-  <meta property="og:title" content="Sandhya — A Modern Path to Sacred Living">
+  <meta property="og:title" content="Sandhyam — A Modern Path to Sacred Living">
   <meta property="og:description"
-    content="Reconnect with stillness, ritual, self-awareness, and sacred daily rhythms with Sandhya, a premium spiritual companion app.">
-  <meta property="og:image" content="logonew.png">
+    content="Reconnect with stillness, ritual, self-awareness, and sacred daily rhythms with Sandhyam, a premium spiritual companion app.">
+  <meta property="og:image" content="og-image.png">
   <meta property="og:type" content="website">
 
   <!-- Preload Fonts -->
@@ -27,13 +27,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link rel="stylesheet" href="style.css">
+  <!-- Hold animated text hidden until GSAP sets it up; show everything anyway if that takes over 4 s. -->
+  <script>
+    document.documentElement.classList.add('anim-pending');
+    setTimeout(function () { document.documentElement.classList.remove('anim-pending'); }, 4000);
+  </script>
 
   <!-- JSON-LD Structured Data / Schema Markup -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Sandhya",
+    "name": "Sandhyam",
     "operatingSystem": "Android 8.0+",
     "softwareVersion": "1.0.0",
     "downloadUrl": "downloads/sandhya-1.0.0.apk",
@@ -61,8 +66,11 @@
   <!-- Header / Navigation -->
   <header id="main-header">
     <div class="header-container">
-      <a href="#" class="logo-link" id="nav-logo" aria-label="Sandhya Homepage">
-        <img src="logonew.png" alt="Sandhya Logo">
+      <a href="#" class="logo-link" id="nav-logo" aria-label="Sandhyam home">
+        <span class="brand-lockup brand-lockup--header" data-anim="nav-brand">
+          <img src="sandhyam-emblem.webp" alt="" class="brand-emblem" width="379" height="492">
+          <span class="brand-word">Sandhyam</span>
+        </span>
       </a>
 
       <div class="nav-actions">
@@ -109,22 +117,25 @@
     </svg>
 
     <div class="container hero-content">
-      <div class="hero-logo-container reveal">
-        <img src="logonew.png" alt="Sandhya Icon Logo" class="hero-logo">
+      <div class="hero-logo-container">
+        <span class="brand-lockup brand-lockup--hero" data-anim="hero-brand" role="img" aria-label="Sandhyam">
+          <img src="sandhyam-emblem.webp" alt="" class="brand-emblem" width="379" height="492">
+          <span class="brand-word">Sandhyam</span>
+        </span>
       </div>
 
       <div class="hero-text-box">
-        <h1 class="hero-title reveal-words">
+        <h1 class="hero-title" data-anim="hero-chars">
           Ancient Wisdom. Modern Living.
         </h1>
 
-        <p class="hero-subtitle reveal-words">
+        <p class="hero-subtitle" data-anim="hero-words">
           A spiritual companion designed to help you align your days with stillness, ritual, and sacred daily rhythms.
         </p>
 
-        <div class="hero-actions reveal" style="transition-delay: 0.6s;">
+        <div class="hero-actions" data-anim="hero-pop">
           <a href="#download" class="cta-button" id="hero-cta-primary">Download for Android</a>
-          <a href="#philosophy" class="cta-button outline" id="hero-cta-secondary">Explore Sandhya</a>
+          <a href="#philosophy" class="cta-button outline" id="hero-cta-secondary">Explore Sandhyam</a>
         </div>
       </div>
     </div>
@@ -138,25 +149,25 @@
   <!-- Philosophy Section -->
   <section class="philosophy" id="philosophy">
     <div class="container philosophy-grid">
-      <div class="philosophy-left reveal">
-        <span class="philosophy-title-small">Our Philosophy</span>
-        <h2 class="philosophy-quote reveal-words">
+      <div class="philosophy-left">
+        <span class="philosophy-title-small" data-anim="tracking">Our Philosophy</span>
+        <h2 class="philosophy-quote" data-anim="lines-mask">
           Built for the modern seeker.
         </h2>
         <!-- Philosophy Site Preview Image -->
-        <img src="new img.png" alt="Sandhya Sanctuary Preview" class="philosophy-image">
+        <img src="new img.png" alt="Sandhyam Sanctuary Preview" class="philosophy-image" data-anim="image-wipe">
       </div>
 
       <div class="philosophy-right">
-        <p class="philosophy-pstrong reveal-words">
-          Modern life creates noise. Ancient traditions created rhythm. Sandhya bridges the two.
+        <p class="philosophy-pstrong" data-anim="scrub-words">
+          Modern life creates noise. Ancient traditions created rhythm. Sandhyam bridges the two.
         </p>
-        <p class="philosophy-p reveal-words">
+        <p class="philosophy-p" data-anim="lines-fade">
           We believe spiritual growth shouldn't be about isolation or dogma. It is about integrating micro-moments of
           reflection, gratitude, and stillness into your active daily routing.
         </p>
-        <p class="philosophy-p reveal-words">
-          Sandhya helps you reconnect with intentional daily rituals, aligning your schedule with natural, planetary,
+        <p class="philosophy-p" data-anim="lines-fade">
+          Sandhyam helps you reconnect with intentional daily rituals, aligning your schedule with natural, planetary,
           and sacred times without requiring you to disconnect from the modern world.
         </p>
       </div>
@@ -170,16 +181,16 @@
         <div class="container">
 
           <div style="text-align: center; margin-bottom: 2rem;">
-            <div id="experience-header" style="transform: translate(0px, 119px) scale(0.9); transform-origin: center; display: inline-block;">
-              <span class="philosophy-title-small">Core Experience</span>
-              <h2 class="section-title" style="margin-bottom: 0.5rem;">A Sanctuary in Your Pocket</h2>
+            <div id="experience-header" style="transform: translate(0px, 70px) scale(0.9); transform-origin: center; display: inline-block;">
+              <span class="philosophy-title-small" data-anim="tracking">Core Experience</span>
+              <h2 class="section-title" data-anim="chars-scatter" style="margin-bottom: 0.5rem;">A Sanctuary in Your Pocket</h2>
             </div>
           </div>
 
           <div class="experience-grid">
             <!-- Interactive Controls -->
             <div class="experience-list-wrapper">
-              <div class="experience-list" id="experience-list" style="transform: translate(10px, 0px) scale(0.85); transform-origin: left center;">
+              <div class="experience-list" data-anim="stagger-left" id="experience-list" style="transform: translate(10px, 0px) scale(0.85); transform-origin: left center;">
 
                 <button class="experience-item active" data-screen="calendar" id="exp-calendar" aria-expanded="true">
                   <span class="exp-num" aria-hidden="true">01</span>
@@ -193,7 +204,7 @@
                   <span class="exp-num" aria-hidden="true">02</span>
                   <div class="exp-details">
                     <h3>Your daily sanctuary</h3>
-                    <p>Sandhya greets you by name with today’s tithi and month, and keeps everything one tap away: devotional alarms, astro planning, the fasting tracker, Sandhya AI and your settings.</p>
+                    <p>Sandhyam greets you by name with today’s tithi and month, and keeps everything one tap away: devotional alarms, astro planning, the fasting tracker, Sandhyam AI and your settings.</p>
                   </div>
                 </button>
 
@@ -201,7 +212,7 @@
                   <span class="exp-num" aria-hidden="true">03</span>
                   <div class="exp-details">
                     <h3>Astro planning</h3>
-                    <p>Choose your rashi, or find it from your birth details, and Sandhya suggests a colour, a small seva and a gentle caution for each day.</p>
+                    <p>Choose your rashi, or find it from your birth details, and Sandhyam suggests a colour, a small seva and a gentle caution for each day.</p>
                   </div>
                 </button>
 
@@ -217,20 +228,20 @@
             </div>
 
             <!-- Real app screenshots in a quiet frame -->
-            <div class="experience-mockup-wrapper reveal">
-              <div class="phone-mockup" aria-label="Sandhya app screens">
+            <div class="experience-mockup-wrapper" data-anim="float-in">
+              <div class="phone-mockup" aria-label="Sandhyam app screens">
                 <div class="phone-screen">
                   <div class="app-content active" id="screen-calendar">
-                    <img class="app-shot" src="screens/calendar.webp" width="600" height="1275" loading="eager" decoding="async" alt="Sandhya’s Panchang calendar for December 2026, with Monday the 14th selected: Shukla Panchami until 7:16 PM, a 20% moon, and Vivah Panchami.">
+                    <img class="app-shot" src="screens/calendar.webp" width="600" height="1275" loading="eager" decoding="async" alt="Sandhyam’s Panchang calendar for December 2026, with Monday the 14th selected: Shukla Panchami until 7:16 PM, a 20% moon, and Vivah Panchami.">
                   </div>
                   <div class="app-content" id="screen-menu">
-                    <img class="app-shot" src="screens/menu.webp" width="600" height="1275" loading="lazy" decoding="async" alt="Sandhya’s menu greeting the user by name, with Alarms, Astro planning, Fasting tracker, Talk with Sandhya AI and Settings.">
+                    <img class="app-shot" src="screens/menu.webp" width="600" height="1275" loading="lazy" decoding="async" alt="Sandhyam’s menu greeting the user by name, with Alarms, Astro planning, Fasting tracker, Talk with Sandhyam AI and Settings.">
                   </div>
                   <div class="app-content" id="screen-astro">
-                    <img class="app-shot" src="screens/astro.webp" width="600" height="1275" loading="lazy" decoding="async" alt="Sandhya’s Astro planning screen with the twelve rashis, from Mesha to Meena, in Sanskrit, Hindi and English.">
+                    <img class="app-shot" src="screens/astro.webp" width="600" height="1275" loading="lazy" decoding="async" alt="Sandhyam’s Astro planning screen with the twelve rashis, from Mesha to Meena, in Sanskrit, Hindi and English.">
                   </div>
                   <div class="app-content" id="screen-fasting">
-                    <img class="app-shot" src="screens/fasting.webp" width="600" height="1275" loading="lazy" decoding="async" alt="Sandhya’s Fasting tracker with fast types, the next Ekadashi and its parana window, and upcoming vrats to plan.">
+                    <img class="app-shot" src="screens/fasting.webp" width="600" height="1275" loading="lazy" decoding="async" alt="Sandhyam’s Fasting tracker with fast types, the next Ekadashi and its parana window, and upcoming vrats to plan.">
                   </div>
                 </div>
               </div>
@@ -246,11 +257,11 @@
             </div>
             <div class="mobile-text-item" data-index="1">
               <h3>Your daily sanctuary</h3>
-              <p>Sandhya greets you by name with today’s tithi and month, and keeps everything one tap away: devotional alarms, astro planning, the fasting tracker, Sandhya AI and your settings.</p>
+              <p>Sandhyam greets you by name with today’s tithi and month, and keeps everything one tap away: devotional alarms, astro planning, the fasting tracker, Sandhyam AI and your settings.</p>
             </div>
             <div class="mobile-text-item" data-index="2">
               <h3>Astro planning</h3>
-              <p>Choose your rashi, or find it from your birth details, and Sandhya suggests a colour, a small seva and a gentle caution for each day.</p>
+              <p>Choose your rashi, or find it from your birth details, and Sandhyam suggests a colour, a small seva and a gentle caution for each day.</p>
             </div>
             <div class="mobile-text-item" data-index="3">
               <h3>Fasting tracker</h3>
@@ -269,12 +280,15 @@
     <img src="bg3.png" alt="" class="brand-promise-bg" aria-hidden="true">
 
     <div class="container brand-promise-container">
-      <img src="logonew.png" alt="Sandhya Symbol" class="brand-promise-logo reveal">
-      <h2 class="promise-headline reveal-words">
+      <span class="brand-lockup brand-lockup--promise brand-promise-logo" data-anim="emblem-spin" aria-hidden="true">
+        <img src="sandhyam-emblem.webp" alt="" class="brand-emblem" width="379" height="492">
+        <span class="brand-word">Sandhyam</span>
+      </span>
+      <h2 class="promise-headline" data-anim="chars-bloom">
         A modern path to sacred living.
       </h2>
-      <p class="promise-subtext reveal-words">
-        Sandhya exists to help you build a life guided by presence rather than distraction. We bring ancient disciplines
+      <p class="promise-subtext" data-anim="scrub-words">
+        Sandhyam exists to help you build a life guided by presence rather than distraction. We bring ancient disciplines
         into contemporary spaces with beauty, grace, and reverent silence.
       </p>
     </div>
@@ -283,37 +297,37 @@
   <!-- Android Download Section -->
   <section class="download" id="download">
     <div class="container download-content">
-      <span class="philosophy-title-small">The Android App</span>
-      <h2 class="section-title reveal-words">Sandhya, on your phone.</h2>
-      <p class="section-subtitle download-subtitle reveal-words">
+      <span class="philosophy-title-small" data-anim="tracking">The Android App</span>
+      <h2 class="section-title" data-anim="clip-wipe">Sandhyam, on your phone.</h2>
+      <p class="section-subtitle download-subtitle" data-anim="words-blur">
         Panchang, festivals, devotional alarms and fasting, calculated on your phone for your city. No account, no tracking.
       </p>
 
-      <ul class="download-languages reveal" aria-label="Languages in the app">
+      <ul class="download-languages" data-anim="stagger-pop" aria-label="Languages in the app">
         <li>English</li><li lang="hi">हिन्दी</li><li lang="mr">मराठी</li><li lang="gu">ગુજરાતી</li>
         <li lang="bn">বাংলা</li><li lang="ta">தமிழ்</li><li lang="te">తెలుగు</li><li lang="kn">ಕನ್ನಡ</li>
       </ul>
 
-      <div class="download-action reveal">
-        <a href="downloads/sandhya-1.0.0.apk" download="Sandhya-1.0.0.apk" type="application/vnd.android.package-archive"
+      <div class="download-action" data-anim="rise">
+        <a href="downloads/sandhya-1.0.0.apk" download="Sandhyam-1.0.0.apk" type="application/vnd.android.package-archive"
           class="cta-button download-button" id="download-android">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
             <path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.86 3.22A11.4 11.4 0 0 0 12 8.1c-1.74 0-3.37.37-4.88 1.02L5.26 5.9a.4.4 0 0 0-.7.4L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
           </svg>
           <span>Download for Android</span>
         </a>
-        <p class="download-meta" id="download-meta">Version 1.0.0 · 4 MB · Android 8.0 or newer</p>
+        <p class="download-meta" id="download-meta" data-anim="typewriter">Version 1.0.0 · 4 MB · Android 8.0 or newer</p>
       </div>
 
-      <ol class="download-steps reveal">
+      <ol class="download-steps" data-anim="stagger-up">
         <li><span>1</span>Tap <strong>Download for Android</strong> on your phone, then open the file.</li>
         <li><span>2</span>If Android asks, allow your browser to <strong>install unknown apps</strong>.</li>
-        <li><span>3</span>Open Sandhya and choose your language.</li>
+        <li><span>3</span>Open Sandhyam and choose your language.</li>
       </ol>
 
       <details class="download-verify">
         <summary>Verify the download</summary>
-        <p>SHA-256 of Sandhya-1.0.0.apk:<br><code>1abbb1ea5579c891b6063b28e8ade8d1d039462dfe1e7453e5e6fc698a219c17</code></p>
+        <p>SHA-256 of Sandhyam-1.0.0.apk:<br><code>1abbb1ea5579c891b6063b28e8ade8d1d039462dfe1e7453e5e6fc698a219c17</code></p>
       </details>
     </div>
   </section>
@@ -321,21 +335,21 @@
   <!-- Closing CTA Section -->
   <section class="closing-cta" id="journey">
     <div class="container closing-cta-content">
-      <h2 class="closing-title reveal-words">Begin Your Journey.</h2>
-      <p class="closing-subtitle reveal-words">
-        Small daily rituals create profound transformations. Sign up to secure early access and experience Sandhya
+      <h2 class="closing-title" data-anim="words-skew">Begin Your Journey.</h2>
+      <p class="closing-subtitle" data-anim="words-blur">
+        Small daily rituals create profound transformations. Sign up to secure early access and experience Sandhyam
         first.
       </p>
 
       <!-- Premium signup portal -->
-      <form class="signup-form reveal" style="transition-delay: 0.4s;" id="early-access-form" action="#" method="POST"
+      <form class="signup-form" data-anim="rise" id="early-access-form" action="#" method="POST"
         onsubmit="event.preventDefault(); alert('Thank you for joining the journey. You have been reserved a sacred spot.');">
         <div class="signup-input-group">
           <input type="email" class="signup-input" placeholder="Enter your email address"
             aria-label="Email address for early access" required>
           <button type="submit" class="signup-submit">Submit</button>
         </div>
-        <p class="signup-hint">Android is available now — <a href="#download">download it above</a>. iPhone is on its way; leave your email to hear first.</p>
+        <p class="signup-hint" data-anim="fade">Android is available now — <a href="#download">download it above</a>. iPhone is on its way; leave your email to hear first.</p>
       </form>
     </div>
   </section>
@@ -377,11 +391,15 @@
           </a>
         </div>
       </nav>
-      <p class="copyright" id="footer-copyright-text">© 2026 Sandhya. All rights reserved. A modern path to sacred
+      <p class="copyright" id="footer-copyright-text" data-anim="typewriter">© 2026 Sandhyam. All rights reserved. A modern path to sacred
         living.</p>
     </div>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
   <script src="app.js"></script>
+  <script src="animations.js"></script>
 </body>
 
 </html>

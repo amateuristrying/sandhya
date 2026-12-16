@@ -51,6 +51,19 @@
 html {
   font-size: 16px;
   background-color: var(--bg-primary);
+  /* Normal browser scrolling everywhere; in-page links glide instead of jumping. */
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hide animated elements until GSAP has set their starting state (removed by animations.js, or after 4 s). */
+.anim-pending [data-anim] {
+  visibility: hidden;
 }
 
 body {
@@ -159,11 +172,9 @@ header {
   text-decoration: none;
 }
 
-.logo-link img {
-  height: 100px;
-  width: auto;
-  /* Up to 100px into the free space left of the 1200px content; less on narrower screens so it never clips. */
-  transform: translate(calc(-1 * clamp(0px, (100vw - 1200px) / 2 - 24px, 100px)), -4px);
+.logo-link .brand-lockup {
+  /* Up to 75px into the free space left of the 1200px content; less on narrower screens so it never clips. */
+  transform: translateX(calc(-1 * clamp(0px, (100vw - 1200px) / 2 - 24px, 75px)));
 }
 
 .nav-actions {
@@ -343,15 +354,10 @@ header {
   text-align: center;
   max-width: 800px;
   margin: 0 auto;
-  transform: translateY(-61px);
-}
-
-.hero-text-box {
-  transform: translateY(27px);
 }
 
 .hero-logo-container {
-  margin-bottom: 1rem;
+  margin-bottom: 1.75rem;
 }
 
 .hero-logo-container.reveal {
@@ -387,7 +393,7 @@ header {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
   font-weight: 300;
   color: var(--color-charcoal);
   line-height: 1.1;
@@ -397,7 +403,7 @@ header {
 
 .hero-subtitle {
   font-family: var(--font-sans);
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-size: clamp(1.02rem, 1.7vw, 1.22rem);
   font-weight: 300;
   color: var(--color-bronze);
   line-height: 1.7;
@@ -1458,9 +1464,7 @@ header {
 }
 
 .brand-promise-logo {
-  max-width: 234px;
-  height: auto;
-  opacity: 0.2;
+  opacity: 0.22;
   margin-bottom: 3rem;
 }
 
@@ -2161,7 +2165,7 @@ footer {
 /* --- Fit phones and tablets --- */
 @media (max-width: 1100px) {
   /* The desktop header nudges (logo 100px left, actions 141px right) push both off narrower screens. */
-  .logo-link img,
+  .logo-link .brand-lockup,
   .nav-actions {
     transform: none;
   }
@@ -2188,9 +2192,8 @@ footer {
     padding: 0 1rem;
   }
 
-  .logo-link img {
-    height: 68px;
-    margin: -8px 0 -8px -10px;
+  .brand-lockup--header {
+    font-size: 1.3rem;
   }
 
   .nav-actions {
@@ -2253,5 +2256,58 @@ footer {
 @media (max-width: 380px) {
   .experience-mobile-active-text {
     height: 13rem;
+  }
+}
+
+
+/* --- Sandhyam wordmark: the emblem image plus the name set as real text --- */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: #361F14;
+  text-decoration: none;
+}
+
+.brand-emblem {
+  height: 2em;
+  width: auto;
+  display: block;
+}
+
+.brand-word {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.brand-lockup--hero {
+  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+  animation: breathe-logo 6s ease-in-out 2.5s infinite alternate;
+}
+
+.brand-lockup--hero .brand-emblem {
+  height: 2.15em;
+}
+
+.brand-lockup--promise {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.hero-title .split-line {
+  perspective: 600px;
+}
+
+@media (max-width: 380px) {
+  /* Very small phones: keep the name and the Download button; the ambient-sound toggle is optional. */
+  .brand-lockup--header {
+    font-size: 1.12rem;
+  }
+
+  .soundscape-toggle {
+    display: none;
   }
 }
