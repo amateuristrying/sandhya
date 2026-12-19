@@ -1,6 +1,16 @@
 {
   "redirects": [
-    { "source": "/downloads/sandhya-1.0.0.apk", "destination": "/downloads/sandhya-1.0.2.apk", "permanent": false },
-    { "source": "/downloads/sandhya-1.0.1.apk", "destination": "/downloads/sandhya-1.0.2.apk", "permanent": false }
+    { "source": "/downloads/sandhya-1.0.0.apk",
+      "destination": "/downloads/sandhya-1.0.4.apk",
+      "permanent": false
+    },
+    { "source": "/downloads/sandhya-1.0.1.apk",
+      "destination": "/downloads/sandhya-1.0.4.apk",
+      "permanent": false
+    },
+    { "source": "/downloads/sandhya-1.0.2.apk",
+      "destination": "/downloads/sandhya-1.0.4.apk",
+      "permanent": false
+    }
   ]
 }
